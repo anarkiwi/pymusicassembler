@@ -10,6 +10,7 @@ package's :class:`~pymusicassembler.player.Player`.
 
 from typing import Iterator
 
+from vagrant_moses.memmap import PAL
 from pysidtracker.reglog import (
     DEFAULT_WRITE_SPACING,
     RegWrite,
@@ -18,7 +19,6 @@ from pysidtracker.reglog import (
     write_reglog,
 )
 
-from pymusicassembler import constants
 from pymusicassembler.model import Song
 from pymusicassembler.player import Player
 
@@ -34,7 +34,7 @@ __all__ = [
 def iter_register_writes(
     song: Song,
     max_frames: int = 50 * 60,
-    cycles_per_frame: int = constants.PAL_CYCLES_PER_FRAME,
+    cycles_per_frame: int = PAL.cycles_per_frame,
     write_spacing: int = DEFAULT_WRITE_SPACING,
 ) -> Iterator[RegWrite]:
     """Yield :class:`RegWrite` for ``song``, frame by frame.

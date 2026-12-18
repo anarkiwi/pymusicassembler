@@ -11,8 +11,9 @@ from pysidtracker.cli import (
     address,
     run_cli,
 )
+from vagrant_moses.memmap import PAL
 
-from pymusicassembler import audio, constants, reglog, writer
+from pymusicassembler import audio, reglog, writer
 from pymusicassembler.errors import MusicAssemblerError
 from pymusicassembler.formats import MUSIC_ASSEMBLER, Tune
 from pymusicassembler.reader import read
@@ -41,9 +42,7 @@ def _grammar(args) -> None:
 
 def _reglog(args) -> None:
     song = read(args.song)
-    frames = seconds_to_frames(
-        args.seconds, constants.PAL_CYCLES_PER_FRAME, constants.PAL_CLOCK_HZ
-    )
+    frames = seconds_to_frames(args.seconds, PAL.cycles_per_frame, PAL.clock_hz)
     writes = reglog.iter_register_writes(song, max_frames=frames)
     reglog.write_reglog(writes, args.output)
     print(f"wrote {args.output}")

@@ -40,7 +40,7 @@ mode, arpeggios through a carry and a borrow, filter rows in instrument
 programs, the silence terminator). `tests/test_synthetic.py` plays it for
 1200 calls on the spec and on the tune's own 6502 and compares the SID
 registers and RAM every call, then runs the 6502 under
-[`jennings.coverage`](https://github.com/anarkiwi/jennings/blob/main/docs/coverage.md)
+[`awhbitahl.coverage`](https://github.com/anarkiwi/awhbitahl)
 and requires every instruction reachable from init and play, and both
 directions of every branch, to have run. The six that cannot (a branch whose
 direction the preceding instruction fixes, and the fill after it) are listed

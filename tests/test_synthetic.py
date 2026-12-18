@@ -1,17 +1,17 @@
 """Synthetic songs against the play routine: the spec equals the 6502, and the
 songs reach every instruction and branch direction of the 6502 that can run.
 
-The 6502 is run under jennings' coverage recorder (``CoverageVM``), which records
+The 6502 is run under awhbitahl's coverage recorder (``CoverageVM``), which records
 the executed instructions and, for each branch, the directions taken.
 """
 
 import pytest
 
-from jennings.coverage import EXEC, FALLTHRU, TAKEN, CoverageMap, CoverageVM
-from jennings.coverage.cfg import successors
-import jennings.memory
-from jennings.devices import mpu6502
-from jennings.isa import is_branch
+from awhbitahl.coverage import EXEC, FALLTHRU, TAKEN, CoverageMap, CoverageVM
+from cloudchaymber.flow.graph import successors
+from cloudchaymber.isa import is_branch
+from cloudchaymber.vm import PcodeMPU
+from pysidtracker import emu
 from pysidtracker.oracle import EmuPlayer
 
 from pymusicassembler import Player
@@ -47,10 +47,8 @@ def test_synthetic_song_spec_equals_the_6502(song):
 
 def test_synthetic_song_runs_every_path_of_the_6502(song, monkeypatch):
     cov = CoverageMap()
-    monkeypatch.setattr(jennings.memory, "NATIVE", False)
-    monkeypatch.setattr(
-        mpu6502.MPU, "VM", staticmethod(lambda mem: CoverageVM(mem, cov))
-    )
+    monkeypatch.setattr(emu, "NATIVE", False)
+    monkeypatch.setattr(PcodeMPU, "VM", staticmethod(lambda mem: CoverageVM(mem, cov)))
     cpu = EmuPlayer(
         song.image,
         song.load_addr,

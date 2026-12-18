@@ -13,7 +13,8 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Iterable, NamedTuple, Optional, Sequence
 
-from pysidtracker import PSID_MAGIC, RSID_MAGIC, SidFormat, parse_sid_header
+from pypsid import PSID_MAGIC, RSID_MAGIC, parse_sid_header
+from pysidtracker import SidFormat
 from pysidtracker.formats import SpecBinding
 
 from pymusicassembler import grammar, native, playspec, writer
