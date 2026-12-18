@@ -4,9 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from pysidtracker import parse_sid_header
+from pypsid import parse_sid_header
 from pysidtracker.errors import SidError
 from pysidtracker.notes import frequency
+from vagrant_moses.memmap import PAL
 
 from pymusicassembler import constants, playspec, reader
 from pymusicassembler.formats import MUSIC_ASSEMBLER, Tune
@@ -16,7 +17,7 @@ from .test_corpus import corpus_tune  # noqa: F401 pylint: disable=unused-import
 from .test_player import _native_order_hook
 
 # pylint: disable=protected-access
-CLOCK = constants.PAL_CLOCK_HZ
+CLOCK = PAL.clock_hz
 NTSC_CLOCK = 1022727
 FRAMES = 60
 FREE = 0xC000

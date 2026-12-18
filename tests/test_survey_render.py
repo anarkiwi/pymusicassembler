@@ -10,7 +10,7 @@ import pytest
 import pysidtracker
 from pysidtracker import cadence as cadence_mod
 from pysidtracker.cadence import Cadence, playroutine_cadence
-from pysidtracker.registers import PAL_CLOCK_HZ, PAL_CYCLES_PER_FRAME
+from vagrant_moses.memmap import PAL
 from pysidtracker.sidid import sidid_signatures
 
 from pymusicassembler import MusicAssemblerParseError, Player, reader
@@ -56,7 +56,7 @@ def test_unknown_cadence_source(tune_path, monkeypatch):
     monkeypatch.setattr(
         cadence_mod,
         "playroutine_cadence",
-        lambda data, subtune: Cadence(PAL_CYCLES_PER_FRAME, None, PAL_CLOCK_HZ),
+        lambda data, subtune: Cadence(PAL.cycles_per_frame, None, PAL.clock_hz),
     )
     _, info = oracle_hvsc.render(tune_path.read_bytes(), 1, 10)
     assert info["trigger"] is None

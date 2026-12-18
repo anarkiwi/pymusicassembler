@@ -6,9 +6,8 @@ Table bases come from the player code's own operands (see
 
 from typing import Iterable, List, Optional, Tuple
 
+from pypsid import PSID_MAGIC, RSID_MAGIC
 from pysidtracker import (
-    PSID_MAGIC,
-    RSID_MAGIC,
     BaseSidParser,
     Match,
     SidError,

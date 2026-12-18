@@ -2,7 +2,8 @@
 subtune's init leaves in memory, and ``Song.init_state`` the rest of that memory."""
 
 import pytest
-from pysidtracker import load_prefix, parse_sid_header
+from pypsid import parse_sid_header
+from pysidtracker import load_prefix
 
 from pymusicassembler import constants, grammar, reader
 from pymusicassembler.player import Player

@@ -4,34 +4,12 @@ Work-cell and table addresses are per build; :mod:`pymusicassembler.layout`
 reads them from the player code.
 """
 
-# Shared C64 hardware register facts (PAL/NTSC timing, SID map) live in
-# pysidtracker.registers; re-export them here so the rest of the package keeps
-# using ``constants.*`` names.
+# SID register layout facts live in pysidtracker.registers, the chip's register
+# count in vagrant_moses.sidorder, and the video timing in vagrant_moses.memmap.
 from pysidtracker import registers as _reg
 
-# SID register map (offsets within the chip's 25 registers).
-SID_BASE = _reg.SID_BASE
-SID_REG_COUNT = _reg.SID_REG_COUNT
-SID_REGISTERS = _reg.SID_REG_COUNT
 VOICES = _reg.SID_VOICES
-VOICE_REG_SIZE = _reg.SID_VOICE_REG_SIZE
-FREQ_LO_REG = _reg.FREQ_LO
-FREQ_HI_REG = _reg.FREQ_HI
-PW_LO_REG = _reg.PW_LO
-PW_HI_REG = _reg.PW_HI
 CTRL_REG = _reg.CTRL
-AD_REG = _reg.AD
-SR_REG = _reg.SR
-FC_HI_REG = _reg.FC_HI
-RES_FILT_REG = _reg.RES_FILT
-MODE_VOL_REG = _reg.MODE_VOL
-
-# Per-voice SID base offsets ($D400 + offset).
-SID_VOICE_OFFSET = _reg.SID_VOICE_OFFSET
-SID_OFFSET = _reg.SID_VOICE_OFFSET
-
-# Pulse-width high registers carry only their low nibble (12-bit pulse).
-PW_HI_REGS = _reg.PW_HI_REGS
 
 # Pattern byte grammar boundaries.
 NOTE_MAX = 0x5F  # < 0x60: a note (+ trailing control byte)
@@ -82,12 +60,6 @@ PROGRAM_RESTART = 0xFF  # restart: the program loops to its first row
 
 # Fixed table sizes the reader extracts.
 FREQ_TABLE_LEN = 96  # note frequency table entries
-
-# C64 timing. A PAL frame is 312 rasterlines x 63 cycles.
-PAL_CLOCK_HZ = _reg.PAL_CLOCK_HZ
-PAL_CYCLES_PER_FRAME = _reg.PAL_CYCLES_PER_FRAME
-NTSC_CLOCK_HZ = _reg.NTSC_CLOCK_HZ
-NTSC_CYCLES_PER_FRAME = _reg.NTSC_CYCLES_PER_FRAME
 
 # Standard Music Assembler entry points (PSID header normally matches).
 DEFAULT_LOAD = 0x1021

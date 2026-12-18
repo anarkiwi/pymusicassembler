@@ -2,7 +2,7 @@
 the file's end and the rows of a pattern the player reads on through."""
 
 import pytest
-from pysidtracker import parse_sid_header, write_psid
+from pypsid import parse_sid_header, write_psid
 
 from pymusicassembler import constants, reader
 from pymusicassembler.model import DurationEvent, NoteEvent

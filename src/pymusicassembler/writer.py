@@ -20,7 +20,8 @@ emits the editor's ``S.`` song (``container="native"``), which
 from pathlib import Path
 from typing import Optional
 
-from pysidtracker import SidError, SidImage, load_prefix, require_ram, write_psid
+from pypsid import write_psid
+from pysidtracker import SidError, SidImage, load_prefix, require_ram
 from pysidtracker.errors import reraise_as
 
 from pymusicassembler import constants, grammar, native, reader

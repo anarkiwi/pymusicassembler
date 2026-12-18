@@ -8,8 +8,8 @@ instruction that uses it, in the routine the play entry's control flow reaches.
 from dataclasses import dataclass, field, fields
 from typing import Iterable, Optional, Tuple
 
+from cloudchaymber.flow.graph import LEN
 from pysidtracker import (
-    OP_LEN,
     ChainError,
     CodePattern,
     Match,
@@ -319,7 +319,7 @@ def _walk(image: SidImage, addr: int, entries, seen) -> Optional[int]:
                 return found
         if op in _RETURNS:
             return None
-        addr = (addr + OP_LEN[op]) & 0xFFFF
+        addr = (addr + LEN[op]) & 0xFFFF
     return None
 
 

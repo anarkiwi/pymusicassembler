@@ -5,7 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from pysidtracker import SidImage, load_prefix, write_psid
+from pypsid import write_psid
+from pysidtracker import SidImage, load_prefix
 
 from pymusicassembler import Player, constants, grammar, reader, writer
 from pymusicassembler.errors import SidParseError

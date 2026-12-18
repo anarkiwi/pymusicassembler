@@ -10,7 +10,7 @@ a borrow, instrument programs with filter rows, and the silence terminator.
 
 import dataclasses
 
-from pysidtracker import write_psid
+from pypsid import write_psid
 
 from pymusicassembler import build, constants, parse
 from pymusicassembler.model import (

@@ -13,7 +13,8 @@ raises as the oracle is.
 
 from typing import List, Optional
 
-from pysidtracker import PSID_MAGIC, RSID_MAGIC, SidParseError, parse_sid_header
+from pypsid import PSID_MAGIC, RSID_MAGIC, parse_sid_header
+from pysidtracker import SidParseError
 from pysidtracker.irqhost import InterruptPlayer
 from pysidtracker.playspec import SpecPlayer
 from pysidtracker.registers import sid_model_for_flags

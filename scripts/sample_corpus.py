@@ -24,6 +24,8 @@ import os
 from collections import defaultdict
 from pathlib import Path
 
+from pypsid import PSID_MAGIC, RSID_MAGIC
+
 from pymusicassembler.reader import MusicAssemblerSidParser, parse
 
 REPO = Path(__file__).resolve().parent.parent
@@ -50,7 +52,7 @@ def _parseable(path: Path):
         data = path.read_bytes()
     except OSError:
         return None
-    if data[:4] not in (b"PSID", b"RSID"):
+    if data[:4] not in (PSID_MAGIC, RSID_MAGIC):
         return None
     image = parser.load_image(data)
     if not parser.recognize(image):

@@ -2,6 +2,7 @@
 
 import pytest
 from pysidtracker import load_prefix
+from vagrant_moses.sidorder import REGS
 
 from pymusicassembler import constants, player, reader, writer
 from pymusicassembler.errors import MusicAssemblerError, MusicAssemblerParseError
@@ -188,4 +189,4 @@ def test_apply_to_song_reemits_and_renders(preset_bank_path, shape_song_path):
     assert re.instruments == song.instruments
     assert re.inner_programs == song.inner_programs
     grid = player.render_grid(song, 50)
-    assert len(grid) == 50 and len(grid[0]) == constants.SID_REG_COUNT
+    assert len(grid) == 50 and len(grid[0]) == REGS
