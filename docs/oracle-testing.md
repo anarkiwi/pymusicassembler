@@ -19,7 +19,7 @@ against the [`sidtrace`](https://github.com/anarkiwi/sidtrace) oracle — a patc
    the oracle grid, aligning over the player's one leading silent play call (`max_lead`).
 
 The tests are marked `oracle` and excluded from the default suite (they need
-Docker + network); a dedicated CI job runs `pytest -m oracle -n auto`. They are
+Docker + network); a dedicated CI job runs `pytest -m oracle -n auto --dist=worksteal`. They are
 **never skipped** — a broken HVSC download or Docker oracle fails the test
 instead of masking a regression.
 
@@ -124,7 +124,7 @@ python -m pysidtracker.pathdiff xfails --work .hvsc-survey \
 pip install -e ".[dev]"
 export HVSC=/path/to/HVSC/C64Music          # optional; else fetched from a mirror
 docker pull anarkiwi/sidtrace:latest
-pytest -m oracle -n auto
+pytest -m oracle -n auto --dist=worksteal
 ```
 
 ## Playspec proofs

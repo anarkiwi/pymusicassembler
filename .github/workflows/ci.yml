@@ -72,7 +72,7 @@ jobs:
         # network), excluded here via ``-m``.
         env:
           FIXTURECACHE_OFFLINE: "1"
-        run: pytest -p no:pysayme -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85 ${{ steps.fixtures.outputs.required }}
+        run: pytest -p no:pysayme -n auto --dist=worksteal --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85 ${{ steps.fixtures.outputs.required }}
 
   oracle:
     # Byte-exact comparison of the Music Assembler player render against the
@@ -97,7 +97,7 @@ jobs:
           sidtrace: "true"
           tunes: tests/test_oracle_hvsc.py tests/test_oracle_songs.py tests/fixtures/pathdiff.json
       - name: Oracle comparison (never skipped)
-        run: pytest -m oracle -n auto
+        run: pytest -m oracle -n auto --dist=worksteal
 
   build:
     runs-on: ubuntu-latest
