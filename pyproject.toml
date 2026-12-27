@@ -21,13 +21,11 @@ classifiers = [
 # EmuPlayer boot, render_player_*, cadence_info and the media-aware
 # `fixtures fetch` back the player, audio, survey renderer and test fixtures.
 # lark (Transformer) builds the song-stream models under pysidtracker.bytegrammar.
-# pysidtracker 0.79 moved InterruptPlayer onto vagrant-moses' shared SID host,
-# whose NMI digi writes to $D418 no longer land in the sidtrace oracle's frames.
 dependencies = [
     "cloudchaymber>=0.14.0",
     "lark>=1.2",
     "pypsid>=0.1.1",
-    "pysidtracker>=0.69.0,<0.79",
+    "pysidtracker>=0.80.1",
     "vagrant-moses>=0.33.1",
 ]
 
@@ -41,7 +39,7 @@ dev = [
     "pyfixturecache>=0.1.0",
     "pylint>=3",
     "pysayme>=0.15",
-    "pysidtracker[survey]>=0.69.0,<0.79",
+    "pysidtracker[survey]>=0.80.1",
     "pytest>=7",
     "pytest-cov>=4",
     "pytest-xdist>=3",
