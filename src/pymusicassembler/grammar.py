@@ -76,6 +76,11 @@ def _dur(token: Token) -> int:
     return ord(token) & constants.CTL_DUR_MASK
 
 
+def _sized(model) -> Parsed:
+    """``model`` with the number of bytes it serializes to."""
+    return Parsed(model, len(model.to_bytes()))
+
+
 @v_args(inline=True)
 class ToModel(Transformer):
     """Grammar rules -> model: pattern events, an Orderlist, an Arpeggio."""
@@ -129,8 +134,7 @@ class ToModel(Transformer):
     def orderlist(self, *items):
         terminator, last = items[-1]
         entries: List[OrderEntry] = list(items[:-1]) + ([last] if last else [])
-        model = Orderlist(entries=entries, terminator=terminator)
-        return Parsed(model, len(model.to_bytes()))
+        return _sized(Orderlist(entries=entries, terminator=terminator))
 
     orderlist_hook = orderlist_inline = orderlist
 
@@ -147,8 +151,7 @@ class ToModel(Transformer):
 
     def program(self, *items):
         terminator, jump = items[-1]
-        model = Arpeggio(rows=list(items[:-1]), terminator=terminator, jump=jump)
-        return Parsed(model, len(model.to_bytes()))
+        return _sized(Arpeggio(rows=list(items[:-1]), terminator=terminator, jump=jump))
 
     program_jump = program
 

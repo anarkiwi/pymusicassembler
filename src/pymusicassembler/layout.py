@@ -8,29 +8,28 @@ instruction that uses it, in the routine the play entry's control flow reaches.
 from dataclasses import dataclass, field, fields
 from typing import Iterable, Optional, Tuple
 
-from cloudchaymber.flow.graph import LEN
 from pysidtracker import (
     ChainError,
     CodePattern,
     Match,
     RoutineChain,
     SidImage,
+    called_x_values,
     code_match_at,
     find_code_all,
+    walk_calls,
 )
 from pysidtracker.facets import DEFAULT_SOURCE, Entry, Variant, detected, inferred
+from pysidtracker.mos6502 import peek_word
+from vagrant_moses.memmap import SID_STRIDE
 
 from pymusicassembler import constants
 from pymusicassembler.errors import MusicAssemblerParseError
 
-JMP_ABS = 0x4C
-JSR_ABS = 0x20
 STA_ABS_X = 0x9D
 CMP_ABS_X = 0xDD
-_RETURNS = (0x00, 0x40, 0x60, 0x6C)  # BRK, RTI, RTS, JMP (ind)
 IRQ_VECTORS = (0x0314, 0xFFFE)
 SID_BAND = (0xD400, 0xD800)
-SID_STRIDE = 0x20
 
 PLAY_ENTRY = CodePattern("A2 00 CE {tempo:w} 30 {bmi}")
 
@@ -139,7 +138,7 @@ _ORDER_STEPS = tuple(
     )
 )
 # A rip's own routine in place of the step's end-marker compare: it takes the byte
-# and the voice and ``JMP``s back to the code after the compare it replaced.
+# and the voice and ``JMP``s back to the code after that compare.
 ORDER_NATIVE = CodePattern("C8 B1 ?? 4C {hook:w} EA A0 ??")
 ORDER_HOOK = CodePattern("C8 B1 ?? C9 FD F0 01 60 C8 B1 ?? 0A 9D {order_jump:w} A8")
 
@@ -298,31 +297,6 @@ def play_entries(mem, start: int = 0, end: int = 0x10000) -> Iterable[Match]:
     return find_code_all(_as_image(mem), PLAY_ENTRY, start=start, end=end)
 
 
-def _word(image: SidImage, addr: int) -> int:
-    return image.peek(addr) | (image.peek(addr + 1) << 8)
-
-
-def _walk(image: SidImage, addr: int, entries, seen) -> Optional[int]:
-    """The first play entry the code at ``addr`` jumps to or calls, depth first."""
-    while addr not in seen:
-        if addr in entries:
-            return addr
-        seen.add(addr)
-        op = image.peek(addr)
-        target = _word(image, addr + 1)
-        if op == JMP_ABS:
-            addr = target
-            continue
-        if op == JSR_ABS:
-            found = _walk(image, target, entries, seen)
-            if found is not None:
-                return found
-        if op in _RETURNS:
-            return None
-        addr = (addr + LEN[op]) & 0xFFFF
-    return None
-
-
 def resolve_entry(mem, play: int, start: int = 0, end: int = 0x10000) -> Optional[int]:
     """The play entry the play routine reaches, else the one nearest to it.
 
@@ -331,9 +305,9 @@ def resolve_entry(mem, play: int, start: int = 0, end: int = 0x10000) -> Optiona
     """
     image = _as_image(mem)
     entries = {m.addr for m in play_entries(image, start, end)}
-    starts = [play] if play else [_word(image, v) for v in IRQ_VECTORS]
+    starts = [play] if play else [peek_word(image, v) for v in IRQ_VECTORS]
     for addr in starts:
-        found = _walk(image, addr, entries, set())
+        found = walk_calls(image, addr, entries)
         if found is not None:
             return found
     return min(entries, key=lambda e: abs(e - starts[0]), default=None)
@@ -341,62 +315,6 @@ def resolve_entry(mem, play: int, start: int = 0, end: int = 0x10000) -> Optiona
 
 def _s8(value: int) -> int:
     return value - 0x100 if value & 0x80 else value
-
-
-def _resolve_voice(
-    image: SidImage, target: int, x: int, output: int
-) -> Tuple[int, bool]:
-    """``(x, reaches_output)``: follow ``target``'s ``INX``/``LDX #n``/``JMP``
-    chain, updating ``x`` as each instruction would."""
-    for _ in range(8):
-        if target == output:
-            return x, True
-        op = image.peek(target)
-        if op == 0xE8:
-            x = (x + 1) & 0xFF
-            target = (target + 1) & 0xFFFF
-        elif op == 0xA2:
-            x = image.peek(target + 1)
-            target = (target + 2) & 0xFFFF
-        elif op == JMP_ABS:
-            target = _word(image, target + 1)
-        else:
-            return x, False
-    return x, False
-
-
-def _output_voices(image: SidImage, entry: int, output: int) -> Tuple[int, ...]:
-    """The voices the play entry re-outputs on a non-underflow call.
-
-    Walks the dispatch from the entry's ``JSR output`` (``X = 0``); ``LDX #n``
-    / ``INX`` set the next voice, each call resolvable to ``output`` re-outputs
-    it, and ``JMP`` or an unrecognised instruction stops the walk.
-    """
-    voices = []
-    x = 0
-    pc = entry + 7
-    for _ in range(16):
-        op = image.peek(pc)
-        if op == 0xA2:
-            x = image.peek(pc + 1)
-            pc = (pc + 2) & 0xFFFF
-            continue
-        if op == 0xE8:
-            x = (x + 1) & 0xFF
-            pc += 1
-            continue
-        if op in (JSR_ABS, JMP_ABS):
-            voice, is_output = _resolve_voice(image, _word(image, pc + 1), x, output)
-            if not is_output:
-                break
-            voices.append(voice)
-            if op == JSR_ABS:
-                x = voice
-                pc = (pc + 3) & 0xFFFF
-                continue
-            break
-        break
-    return tuple(voices)
 
 
 def _order_step(image: SidImage, addr: int) -> Tuple[dict, dict]:
@@ -515,6 +433,6 @@ def discover(mem, entry: int, start: int = 0, end: int = 0x10000) -> Layout:
             found["vib_freq_hi"],
         )
         entries["vib_out"] = Entry(False, inferred("vib_freq cells"))
-    found["output_voices"] = _output_voices(image, entry, found["output"])
+    found["output_voices"] = called_x_values(image, entry + 7, found["output"])
     found["variant"] = Variant(entries)
     return Layout(**{f.name: found[f.name] for f in fields(Layout) if f.name in found})
