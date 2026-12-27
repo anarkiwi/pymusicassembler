@@ -2,4 +2,5 @@
 set -e
 black --check src/pymusicassembler tests scripts
 pylint src/pymusicassembler tests scripts
-pytest -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85
+pysayme check --behaviour
+pytest -p no:pysayme -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85

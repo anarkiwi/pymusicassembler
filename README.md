@@ -48,8 +48,8 @@ tests and the whole-HVSC survey.
 
 ```bash
 pip install -e ".[dev]"
-pysidtracker fixtures fetch tests/fixtures/ma_native.txt  # editor P./S. files into .tunecache/native
-./run_tests.sh        # black + pylint + pytest with coverage
+fixturecache prime tests/fixtures.toml --from-dir DIR  # editor P./S. files (csdb.dk release 94388) into .fixturecache
+./run_tests.sh        # black + pylint + pysayme + pytest with coverage
 ```
 
 ## License

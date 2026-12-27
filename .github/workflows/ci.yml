@@ -29,22 +29,50 @@ jobs:
         run: black --check src/pymusicassembler tests scripts
       - name: pylint
         run: pylint src/pymusicassembler tests scripts
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
+      - name: pysayme
+        run: pysayme check --behaviour
       - name: Cache downloads
-        # HVSC tunes and the editor P./S. files (csdb.dk release 94388, pinned in
-        # tests/fixtures/ma_native.txt) are copyright and never committed;
-        # pysidtracker's cache action pre-fetches and persists them.
+        # HVSC tunes are copyright and never committed; pysidtracker's cache
+        # action pre-fetches and persists them.
         uses: anarkiwi/pysidtracker/.github/actions/cache@v0.69.0
         with:
           key: ${{ hashFiles('tests/fixtures/*.txt', 'tests/*.py') }}
           tunes: tests tests/fixtures/ma_corpus.txt
-          native: tests/fixtures/ma_native.txt
+      - name: Restore editor fixtures
+        # The editor P./S. files (csdb.dk release 94388, pinned in
+        # tests/fixtures.toml) are copyright and never committed.
+        uses: anarkiwi/pyfixturecache@v0.1.0
+        with:
+          manifest: tests/fixtures.toml
+          fetch: "false"
+      - name: Import editor fixtures
+        # NATIVE_FIXTURES_B64 is a base64 `fixturecache export` bundle. Runs
+        # without the secret (fork pull requests) skip the editor-file tests.
+        id: fixtures
+        env:
+          NATIVE_FIXTURES_B64: ${{ secrets.NATIVE_FIXTURES_B64 }}
+        run: |
+          if [[ -n "$NATIVE_FIXTURES_B64" ]]; then
+            bundle="$(mktemp -p "$RUNNER_TEMP")"
+            printenv NATIVE_FIXTURES_B64 | base64 -d > "$bundle"
+            fixturecache import "$bundle"
+            rm -f "$bundle"
+            fixturecache verify tests/fixtures.toml
+            echo "required=--fixture-required" >> "$GITHUB_OUTPUT"
+          fi
       - name: pytest + coverage (> 85%)
         # Tunes are HVSC copyright works (never committed); tune-dependent tests
-        # fetch them from the HVSC mirror into the cached .tunecache (retrying
-        # transient failures; skipping an individual tune only if truly
-        # unreachable).  The byte-exact oracle comparison runs in the dedicated
-        # ``oracle`` job below (Docker + network), excluded here via ``-m``.
-        run: pytest -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85
+        # read them from the cached .tunecache.  The byte-exact oracle
+        # comparison runs in the dedicated ``oracle`` job below (Docker +
+        # network), excluded here via ``-m``.
+        env:
+          FIXTURECACHE_OFFLINE: "1"
+        run: pytest -p no:pysayme -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85 ${{ steps.fixtures.outputs.required }}
 
   oracle:
     # Byte-exact comparison of the Music Assembler player render against the

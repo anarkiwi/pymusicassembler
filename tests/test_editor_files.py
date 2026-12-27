@@ -1,4 +1,4 @@
-"""Real editor-saved ``S.`` songs (cache-only CSDB fixtures, see ``ma_native.txt``)."""
+"""Real editor-saved ``S.`` songs (cache-only CSDB fixtures, see ``fixtures.toml``)."""
 
 import pytest
 

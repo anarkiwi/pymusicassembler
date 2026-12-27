@@ -5,8 +5,8 @@ shared :func:`pysidtracker.testing.make_tune_fixtures`) and ``tune`` resolve a
 tune from a local ``$HVSC`` tree or pysidtracker's cache (``.tunecache``),
 fetching from the mirror on demand and skipping the test when it is unavailable
 offline.  The editor's ``P.``/``S.`` files are pinned by SHA-256 in
-``tests/fixtures/ma_native.txt`` and cached in ``.tunecache/native`` by
-``pysidtracker fixtures fetch tests/fixtures/ma_native.txt``.
+``tests/fixtures.toml`` and resolved from ``.fixturecache`` by pyfixturecache's
+``fixture_cache``, which skips the test when a file is not cached.
 The byte-exact oracle comparison lives in :mod:`tests.test_oracle_hvsc` (marker
 ``oracle``), which reuses :func:`pysidtracker.testing.make_oracle_fixtures`.
 """
@@ -16,15 +16,10 @@ from pathlib import Path
 
 import pytest
 
-from pysidtracker import fixture as native_fixture
-from pysidtracker import load_manifest
-from pysidtracker.fixtures import default_native_cache
 from pysidtracker.testing import make_tune_fixtures, resolve_tune
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-
-NATIVE_MANIFEST = REPO / "tests" / "fixtures" / "ma_native.txt"
 
 # id -> HVSC relative path.  Space Invadarz on Vacation is the decompile
 # reference; 7 Years and 3LUX Intro exercise per-tune table relocation and the
@@ -76,31 +71,19 @@ def jump_tune_path(tune):
     return tune("DEMOS/M-R/Raccoon_intro.sid")
 
 
-def _native(name: str) -> Path:
-    """A committed-pin native fixture from the cache; skip when it is absent."""
-    entry = {e.name: e for e in load_manifest(NATIVE_MANIFEST)}[name]
-    path = native_fixture(entry.sha256, default_native_cache())
-    if path is None:
-        pytest.skip(
-            f"native fixture {name!r} not cached; run pysidtracker fixtures fetch "
-            "tests/fixtures/ma_native.txt"
-        )
-    return path
-
-
 @pytest.fixture
-def editor_file():
+def editor_file(fixture_cache):
     """``editor_file(name)``: a cached editor-saved file pinned in the manifest."""
-    return _native
+    return fixture_cache
 
 
 @pytest.fixture
-def preset_bank_path():
+def preset_bank_path(fixture_cache):
     """The release ``P.`` preset bank (the editor's P-SAVE PRESET file)."""
-    return _native("P.")
+    return fixture_cache("P.")
 
 
 @pytest.fixture
-def shape_song_path():
+def shape_song_path(fixture_cache):
     """The release ``S.FOR SHAPE`` song on the same disk as ``P.``."""
-    return _native("S.FOR SHAPE")
+    return fixture_cache("S.FOR SHAPE")
