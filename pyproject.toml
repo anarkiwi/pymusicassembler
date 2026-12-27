@@ -37,6 +37,7 @@ dev = [
     "awhbitahl>=0.7.4",
     "jennings>=0.40.0",
     "pylint>=3",
+    "pysayme>=0.15",
     "pysidtracker[survey]>=0.69.0",
     "pytest>=7",
     "pytest-cov>=4",
@@ -69,6 +70,12 @@ testpaths = ["tests"]
 # via ``-m oracle`` (they are excluded from the default coverage matrix run).
 addopts = "-ra -m 'not oracle'"
 markers = ["oracle: byte-exact comparison against the sidtrace Docker oracle"]
+
+[tool.pysayme]
+roots = ["src", "tests", "scripts"]
+strict-roots = true
+strict-reasons = true
+vectorize = true
 
 [tool.coverage.run]
 branch = true

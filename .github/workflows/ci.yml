@@ -29,6 +29,13 @@ jobs:
         run: black --check src/pymusicassembler tests scripts
       - name: pylint
         run: pylint src/pymusicassembler tests scripts
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
+      - name: pysayme
+        run: pysayme check --behaviour
       - name: Cache downloads
         # HVSC tunes and the editor P./S. files (csdb.dk release 94388, pinned in
         # tests/fixtures/ma_native.txt) are copyright and never committed;
@@ -44,7 +51,7 @@ jobs:
         # transient failures; skipping an individual tune only if truly
         # unreachable).  The byte-exact oracle comparison runs in the dedicated
         # ``oracle`` job below (Docker + network), excluded here via ``-m``.
-        run: pytest -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85
+        run: pytest -p no:pysayme -n auto --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85
 
   oracle:
     # Byte-exact comparison of the Music Assembler player render against the
