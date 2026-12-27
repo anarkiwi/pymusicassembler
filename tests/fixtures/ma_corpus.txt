@@ -32,7 +32,6 @@ DEMOS/UNKNOWN/Lepses.sid
 DEMOS/UNKNOWN/Mr_Normal.sid
 DEMOS/UNKNOWN/Summer_Love.sid
 DEMOS/UNKNOWN/Unknown_173.sid
-GAMES/A-F/Attack_of_the_Mutant_Ninja_Blueberries.sid
 GAMES/A-F/Fussball_preview.sid
 MUSICIANS/0-9/4-Mat/Illusion_Remix_Edit.sid
 MUSICIANS/0-9/4-Mat/Rollover_part_2.sid
@@ -99,6 +98,7 @@ MUSICIANS/M/Merman/Lullaby.sid
 MUSICIANS/M/Merman/Phage_Vidiian_Remix.sid
 MUSICIANS/M/Merman/Spinoff.sid
 MUSICIANS/M/Merman/Waiting.sid
+MUSICIANS/M/Mik/Attack_of_the_Mutant_Ninja_Blueberries.sid
 MUSICIANS/M/Mik/Tau_Zero.sid
 MUSICIANS/N/No-XS/Blaze_of_Glory_Skeletor.sid
 MUSICIANS/P/Peet/Rocky_Train.sid
