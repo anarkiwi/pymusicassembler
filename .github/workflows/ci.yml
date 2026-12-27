@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Dependabot pull requests cannot read NATIVE_FIXTURES_B64 and restore the
+    # editor fixtures from main's Actions cache, which GitHub evicts after a
+    # week unused. Renew it before Dependabot's Monday run.
+    - cron: "23 20 * * 0"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
@@ -52,7 +57,8 @@ jobs:
           fetch: "false"
       - name: Import editor fixtures
         # NATIVE_FIXTURES_B64 is a base64 `fixturecache export` bundle. Runs
-        # without the secret (fork pull requests) skip the editor-file tests.
+        # without the secret (fork and Dependabot pull requests) use the restored
+        # cache and skip the editor-file tests it does not hold.
         id: fixtures
         env:
           NATIVE_FIXTURES_B64: ${{ secrets.NATIVE_FIXTURES_B64 }}
