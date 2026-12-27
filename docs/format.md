@@ -130,7 +130,7 @@ Editor files re-emit byte-identically (the release disks' `S.` files and the
 editors' re-saves, relocated or not); the stub is the editor's, so a file with
 a hand-edited stub differs there. Assembling at another base reproduces the
 editor's relocated save but for the work-RAM snapshot. `tests/test_editor_files.py`
-checks this on release-disk `S.` files pinned in `tests/fixtures/ma_native.txt`,
+checks this on release-disk `S.` files pinned in `tests/fixtures.toml`,
 each against its HVSC rip.
 
 ### `P.` preset bank (`read_presets` / `write_presets`)

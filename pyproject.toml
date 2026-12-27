@@ -21,11 +21,13 @@ classifiers = [
 # EmuPlayer boot, render_player_*, cadence_info and the media-aware
 # `fixtures fetch` back the player, audio, survey renderer and test fixtures.
 # lark (Transformer) builds the song-stream models under pysidtracker.bytegrammar.
+# pysidtracker 0.79 moved InterruptPlayer onto vagrant-moses' shared SID host,
+# whose NMI digi writes to $D418 no longer land in the sidtrace oracle's frames.
 dependencies = [
     "cloudchaymber>=0.14.0",
     "lark>=1.2",
     "pypsid>=0.1.1",
-    "pysidtracker>=0.69.0",
+    "pysidtracker>=0.69.0,<0.79",
     "vagrant-moses>=0.33.1",
 ]
 
@@ -36,9 +38,10 @@ dev = [
     # assembler for the test hooks.
     "awhbitahl>=0.7.4",
     "jennings>=0.40.0",
+    "pyfixturecache>=0.1.0",
     "pylint>=3",
     "pysayme>=0.15",
-    "pysidtracker[survey]>=0.69.0",
+    "pysidtracker[survey]>=0.69.0,<0.79",
     "pytest>=7",
     "pytest-cov>=4",
     "pytest-xdist>=3",
@@ -68,7 +71,7 @@ minversion = "7.0"
 testpaths = ["tests"]
 # Oracle comparison tests need Docker + network; run them in a dedicated CI job
 # via ``-m oracle`` (they are excluded from the default coverage matrix run).
-addopts = "-ra -m 'not oracle'"
+addopts = "-ra -m 'not oracle' --fixture-manifest tests/fixtures.toml"
 markers = ["oracle: byte-exact comparison against the sidtrace Docker oracle"]
 
 [tool.pysayme]

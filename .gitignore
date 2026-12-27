@@ -217,10 +217,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# pysidtracker's download cache: HVSC tunes, csdb.dk editor P./S. fixtures
-# (pinned in tests/fixtures/ma_native.txt) and sidtrace oracle traces, all
-# copyright works or derived from them -- never committed.
+# pysidtracker's download cache (HVSC tunes and sidtrace oracle traces) and
+# pyfixturecache's object cache (csdb.dk editor P./S. fixtures pinned in
+# tests/fixtures.toml), all copyright works or derived from them -- never
+# committed.
 .tunecache/
+.fixturecache/
 *.sid
 *.prg
 *.wav
