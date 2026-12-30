@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   test:
+    env:
+      FIXTURECACHE_OFFLINE: "1"
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -81,6 +83,8 @@ jobs:
         run: pytest -p no:pysayme -n auto --dist=worksteal --cov=pymusicassembler --cov-report=term-missing --cov-fail-under=85 ${{ steps.fixtures.outputs.required }}
 
   oracle:
+    env:
+      FIXTURECACHE_OFFLINE: "1"
     # Byte-exact comparison of the Music Assembler player render against the
     # sidtrace sidplayfp oracle over real HVSC tunes (one per player variation).
     # Never skipped: a failed HVSC download or oracle render fails the job.

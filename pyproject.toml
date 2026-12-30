@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pymusicassembler"
-version = "0.17.0"
+version = "0.18.0"
 description = "Pure-Python reader, writer, and player for Music Assembler SID songs"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -22,11 +22,11 @@ classifiers = [
 # `fixtures fetch` back the player, audio, survey renderer and test fixtures.
 # lark (Transformer) builds the song-stream models under pysidtracker.bytegrammar.
 dependencies = [
-    "cloudchaymber>=0.14.0",
+    "deity-informant-6502>=0.2.0,<0.3", "deity-informant-analysis[nmos]>=0.2.0,<0.3",
     "lark>=1.2",
     "pypsid>=0.1.1",
-    "pysidtracker>=0.80.1",
-    "vagrant-moses>=0.33.1",
+    "pysidtracker>=0.81.0",
+    "vagrant-moses>=0.70.0",
 ]
 
 [project.optional-dependencies]
@@ -34,12 +34,12 @@ dev = [
     "black>=24",
     # 6502 coverage of the play routine under the synthetic songs, and the
     # assembler for the test hooks.
-    "awhbitahl>=0.7.4",
-    "jennings>=0.40.0",
+    "deity-informant-evidence[coverage]>=0.1.0,<0.2",
+    "jennings>=0.59.0",
     "pyfixturecache>=0.1.0",
     "pylint>=3",
     "pysayme>=0.15",
-    "pysidtracker[survey]>=0.80.1",
+    "pysidtracker[survey]>=0.81.0",
     "pytest>=7",
     "pytest-cov>=4",
     "pytest-xdist>=3",

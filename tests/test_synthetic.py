@@ -1,16 +1,22 @@
 """Synthetic songs against the play routine: the spec equals the 6502, and the
 songs reach every instruction and branch direction of the 6502 that can run.
 
-The 6502 is run under awhbitahl's coverage recorder (``CoverageVM``), which records
+The 6502 is run under deity_informant_evidence's coverage recorder (``CoverageVM``), which records
 the executed instructions and, for each branch, the directions taken.
 """
 
 import pytest
 
-from awhbitahl.coverage import EXEC, FALLTHRU, TAKEN, CoverageMap, CoverageVM
-from cloudchaymber.flow.graph import successors
-from cloudchaymber.isa import is_branch
-from cloudchaymber.vm import PcodeMPU
+from deity_informant_evidence.coverage import (
+    EXEC,
+    FALLTHRU,
+    TAKEN,
+    CoverageMap,
+    CoverageVM,
+)
+from deity_informant_analysis.flow.graph import successors
+from deity_informant_6502.isa import is_branch
+from deity_informant_6502.vm import PcodeMPU
 from pysidtracker import emu
 from pysidtracker.oracle import EmuPlayer
 
