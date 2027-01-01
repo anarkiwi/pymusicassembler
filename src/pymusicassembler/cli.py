@@ -11,7 +11,7 @@ from pysidtracker.cli import (
     address,
     run_cli,
 )
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 
 from pymusicassembler import audio, reglog, writer
 from pymusicassembler.errors import MusicAssemblerError

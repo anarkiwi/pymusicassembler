@@ -21,7 +21,7 @@ from pysidtracker import (
 )
 from pysidtracker.facets import DEFAULT_SOURCE, Entry, Variant, detected, inferred
 from pysidtracker.mos6502 import peek_word
-from vagrant_moses.memmap import SID_STRIDE
+from retrochipmap.c64 import SID_SIZE
 
 from pymusicassembler import constants
 from pymusicassembler.errors import MusicAssemblerParseError
@@ -381,7 +381,7 @@ def discover(mem, entry: int, start: int = 0, end: int = 0x10000) -> Layout:
         found[page] <<= 8
     if SID_BAND[0] <= found["res_sta"] < SID_BAND[1]:
         # a store to a SID mirror lands on the register it aliases on that page
-        found["res_sta"] &= 0xFF00 | (SID_STRIDE - 1)
+        found["res_sta"] &= 0xFF00 | (SID_SIZE - 1)
     if found["pitch_skip"] not in (0, 4):
         raise MusicAssemblerParseError("player signatures not found (pitch_skip)")
     inits = find_code_all(image, _INIT, start=start, end=end)

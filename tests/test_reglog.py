@@ -4,8 +4,7 @@ import io
 
 import pytest
 from pysidtracker import SidParseError
-from vagrant_moses.memmap import PAL
-from vagrant_moses.sidorder import REGS
+from retrochipmap.c64 import PAL, SID_WRITABLE
 
 from pymusicassembler import reader
 from pymusicassembler.reglog import (
@@ -18,11 +17,11 @@ from pymusicassembler.reglog import (
 
 def test_clock_layout(tune_path):
     writes = list(iter_register_writes(reader.read(tune_path), max_frames=2))
-    first = writes[:REGS]
-    assert [w.reg for w in first] == list(range(REGS))
+    first = writes[:SID_WRITABLE]
+    assert [w.reg for w in first] == list(range(SID_WRITABLE))
     assert [w.clock for w in first] == [16 * n for n in range(25)]
     # Frame 1 starts one PAL frame later.
-    second = writes[REGS:]
+    second = writes[SID_WRITABLE:]
     assert second[0].clock == PAL.cycles_per_frame
 
 
@@ -36,7 +35,7 @@ def test_clock_options(tune_path):
         )
     )
     assert writes[1].clock == 2
-    assert writes[REGS].clock == 1000
+    assert writes[SID_WRITABLE].clock == 1000
 
 
 def test_bad_spacing(tune_path):

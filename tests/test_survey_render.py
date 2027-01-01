@@ -10,7 +10,7 @@ import pytest
 import pysidtracker
 from pysidtracker import cadence as cadence_mod
 from pysidtracker.cadence import Cadence, playroutine_cadence
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 from pysidtracker.sidid import sidid_signatures
 
 from pymusicassembler import MusicAssemblerParseError, Player, reader
