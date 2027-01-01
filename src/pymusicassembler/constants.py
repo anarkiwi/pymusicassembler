@@ -5,7 +5,7 @@ reads them from the player code.
 """
 
 # SID register layout facts live in pysidtracker.registers, the chip's register
-# count in vagrant_moses.sidorder, and the video timing in vagrant_moses.memmap.
+# count and the video timing in retrochipmap.c64.
 from pysidtracker import registers as _reg
 
 VOICES = _reg.SID_VOICES

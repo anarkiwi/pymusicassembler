@@ -7,7 +7,7 @@ import pytest
 from pypsid import parse_sid_header
 from pysidtracker.errors import SidError
 from pysidtracker.notes import frequency
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 
 from pymusicassembler import constants, playspec, reader
 from pymusicassembler.formats import MUSIC_ASSEMBLER, Tune

@@ -10,7 +10,7 @@ package's :class:`~pymusicassembler.player.Player`.
 
 from typing import Iterator
 
-from vagrant_moses.memmap import PAL
+from retrochipmap.c64 import PAL
 from pysidtracker.reglog import (
     DEFAULT_WRITE_SPACING,
     RegWrite,
